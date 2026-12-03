@@ -16,7 +16,7 @@ Evaluated on [nuPlan](https://github.com/motional/nuplan-devkit), Mosaic achieve
 > Tagged releases match specific paper revisions.
 > Check out the matching tag to reproduce those results.
 
-[![arXiv v2](https://img.shields.io/badge/arXiv-v2-b31b1b?logo=arxiv)](https://arxiv.org/abs/2604.13853v2) [![Code v0.2.0](https://img.shields.io/badge/code-v0.2.0-blue?logo=github)](https://github.com/KIT-MRT/mosaic/tree/v0.2.0)
+[![arXiv v3](https://img.shields.io/badge/arXiv-v3-b31b1b?logo=arxiv)](https://arxiv.org/abs/2604.13853v3) [![Code v0.2.0](https://img.shields.io/badge/code-v0.2.0-blue?logo=github)](https://github.com/KIT-MRT/mosaic/tree/v0.2.0)
 
 [![arXiv v1](https://img.shields.io/badge/arXiv-v1-b31b1b?logo=arxiv)](https://arxiv.org/abs/2604.13853v1) [![Code v0.1.0](https://img.shields.io/badge/code-v0.1.0-blue?logo=github)](https://github.com/KIT-MRT/mosaic/tree/v0.1.0)
 
@@ -167,6 +167,21 @@ uv run ruff format .             # Auto-format
 Please consider citing our paper if our work is helpful to your research:
 
 ```bibtex
+@inproceedings{lelarge2026mosaic,
+  title={Mosaic: An Extensible Framework for Composing Rule-Based and Learned Motion Planners},
+  author={Le Large, Nick and Steiner, Marlon and Wang, Lingguang and Poh, Willi and Pauls, Jan-Hendrik and Ta\c{s}, {\"{O}}mer {\c{S}}ahin and Stiller, Christoph},
+  booktitle={Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages={5991--5998},
+  year={2026},
+  address={Pittsburgh, PA, USA},
+  doi={10.1109/IROS61738.2026.11776088},
+}
+```
+
+<details>
+<summary>arXiv preprint</summary>
+
+```bibtex
 @misc{lelarge2026mosaic,
   title={Mosaic: An Extensible Framework for Composing Rule-Based and Learned Motion Planners},
   author={Le Large, Nick and Steiner, Marlon and Wang, Lingguang and Poh, Willi and Pauls, Jan-Hendrik and Ta\c{s}, {\"{O}}mer {\c{S}}ahin and Stiller, Christoph},
@@ -177,3 +192,5 @@ Please consider citing our paper if our work is helpful to your research:
   url={https://arxiv.org/abs/2604.13853},
 }
 ```
+
+</details>
