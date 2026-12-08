@@ -121,7 +121,7 @@ Use `--help` to see all available options per command.
 uv run mosaic simulate -n 1     # Run a single scenario
 ```
 
-## Reproducing paper experiments
+## Reproducing experiments
 
 Run all benchmarks and ablations with a single script:
 
@@ -151,11 +151,23 @@ Individual experiments:
 | Ablation: no verifier     | `uv run mosaic simulate --ablation no_verifier`            |
 | Ablation: PDM-Closed only | `uv run mosaic simulate --ablation pdm_closed_only`        |
 | Ablation: FlowDrive* only | `uv run mosaic simulate --ablation flow_drive_only`        |
-| Baseline: PDM-Closed      | `uv run mosaic simulate --ablation pdm_closed_only -p verifier.parameters.max_ego_speed=5.0 -p emergency_stop_behavior.parameters.min_long_accel=-4.05` |
-| Baseline: FlowDrive*      | `uv run mosaic simulate --ablation flow_drive_only -p verifier.parameters.max_ego_speed=5.0 -p emergency_stop_behavior.parameters.min_long_accel=-4.05` |
+| PDM-Closed (original)     | `uv run mosaic simulate --ablation pdm_closed_only -p verifier.parameters.max_ego_speed=5.0 -p emergency_stop_behavior.parameters.min_long_accel=-4.05` |
+| FlowDrive* (original)     | `uv run mosaic simulate --ablation flow_drive_only -p verifier.parameters.max_ego_speed=5.0 -p emergency_stop_behavior.parameters.min_long_accel=-4.05` |
 
-The two baseline experiments run each planner stand-alone with its native internal verifier and emergency-brake fallback reproduced and without arbitration.
+The two original experiments run each planner stand-alone with its native internal verifier and emergency-brake fallback reproduced and without arbitration.
 They are measured using the velocity-based agent prediction suggested by the FlowDrive authors and therefore differ marginally from the upstream-published numbers.
+
+### Additional experiments
+
+Two further scripts run a sensitivity study of the cost weights
+and the additional experiments of the PhD thesis:
+
+```bash
+bash scripts/run_sensitivity_study.sh        # TTC and progress weight sensitivity grid
+bash scripts/run_additional_experiments.sh   # interPlan single-planner ablations, PDM-Closed first, ego buffer
+```
+
+Both accept `--quick` and save their analysis outputs to `results/sensitivity/` and `results/`, respectively.
 
 ## Why the forks?
 
@@ -178,7 +190,8 @@ uv run ruff format .             # Auto-format
 
 ## Citation
 
-Please consider citing our paper if our work is helpful to your research:
+Please consider citing our paper if our work is helpful to your research.
+A citation for the PhD thesis will be added once it is published.
 
 ```bibtex
 @inproceedings{lelarge2026mosaic,
