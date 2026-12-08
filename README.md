@@ -13,12 +13,14 @@ Evaluated on [nuPlan](https://github.com/motional/nuplan-devkit), Mosaic achieve
 ---
 
 > **Note:**  
-> Tagged releases match specific paper revisions.
+> Tagged releases match specific revisions of the paper or the PhD thesis.
 > Check out the matching tag to reproduce those results.
 
-[![arXiv v3](https://img.shields.io/badge/arXiv-v3-b31b1b?logo=arxiv)](https://arxiv.org/abs/2604.13853v3) [![Code v0.2.0](https://img.shields.io/badge/code-v0.2.0-blue?logo=github)](https://github.com/KIT-MRT/mosaic/tree/v0.2.0)
+[![Code v0.3.0](https://img.shields.io/badge/code-v0.3.0-blue?logo=github)](https://github.com/KIT-MRT/mosaic/tree/v0.3.0) [![PhD thesis](https://img.shields.io/badge/PhD_thesis-forthcoming-lightgrey?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik01IDEzLjE4djRMMTIgMjFsNy0zLjgydi00TDEyIDE3bC03LTMuODJ6TTEyIDNMMSA5bDExIDYgOS00LjkxVjE3aDJWOUwxMiAzeiIvPjwvc3ZnPg%3D%3D)](#)
 
-[![arXiv v1](https://img.shields.io/badge/arXiv-v1-b31b1b?logo=arxiv)](https://arxiv.org/abs/2604.13853v1) [![Code v0.1.0](https://img.shields.io/badge/code-v0.1.0-blue?logo=github)](https://github.com/KIT-MRT/mosaic/tree/v0.1.0)
+[![Code v0.2.0](https://img.shields.io/badge/code-v0.2.0-blue?logo=github)](https://github.com/KIT-MRT/mosaic/tree/v0.2.0) [![arXiv v3](https://img.shields.io/badge/arXiv-v3-b31b1b?logo=arxiv)](https://arxiv.org/abs/2604.13853v3)
+
+[![Code v0.1.0](https://img.shields.io/badge/code-v0.1.0-blue?logo=github)](https://github.com/KIT-MRT/mosaic/tree/v0.1.0) [![arXiv v1](https://img.shields.io/badge/arXiv-v1-b31b1b?logo=arxiv)](https://arxiv.org/abs/2604.13853v1)
 
 ---
 
