@@ -8,17 +8,19 @@
 
 Mosaic is an autonomous driving motion planning framework that uses [arbitration graphs](https://github.com/KIT-MRT/arbitration_graphs) to combine heterogeneous trajectory planners into a unified, explainable decision-making structure. It integrates a rule-based planner ([PDM-Closed](https://github.com/autonomousvision/tuplan_garage)) and a learning-based planner ([FlowDrive](https://github.com/einsteinguang/flow_drive_planner)) with centralized trajectory verification and scoring, making every selection decision transparent and traceable.
 
-Evaluated on [nuPlan](https://github.com/motional/nuplan-devkit), Mosaic achieves state-of-the-art closed-loop performance — outperforming all existing methods without retraining either planner or requiring additional data.
+On the [nuPlan](https://github.com/motional/nuplan-devkit) Val14 benchmark, Mosaic achieves state-of-the-art closed-loop performance without retraining either planner or requiring additional data.
 
 ---
 
 > **Note:**  
-> Tagged releases match specific paper revisions.
+> Tagged releases match specific revisions of the paper or the PhD thesis.
 > Check out the matching tag to reproduce those results.
 
-[![arXiv v3](https://img.shields.io/badge/arXiv-v3-b31b1b?logo=arxiv)](https://arxiv.org/abs/2604.13853v3) [![Code v0.2.0](https://img.shields.io/badge/code-v0.2.0-blue?logo=github)](https://github.com/KIT-MRT/mosaic/tree/v0.2.0)
+[![Code v0.3.0](https://img.shields.io/badge/code-v0.3.0-blue?logo=github)](https://github.com/KIT-MRT/mosaic/tree/v0.3.0) [![PhD thesis](https://img.shields.io/badge/PhD_thesis-forthcoming-lightgrey?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik01IDEzLjE4djRMMTIgMjFsNy0zLjgydi00TDEyIDE3bC03LTMuODJ6TTEyIDNMMSA5bDExIDYgOS00LjkxVjE3aDJWOUwxMiAzeiIvPjwvc3ZnPg%3D%3D)](#)
 
-[![arXiv v1](https://img.shields.io/badge/arXiv-v1-b31b1b?logo=arxiv)](https://arxiv.org/abs/2604.13853v1) [![Code v0.1.0](https://img.shields.io/badge/code-v0.1.0-blue?logo=github)](https://github.com/KIT-MRT/mosaic/tree/v0.1.0)
+[![Code v0.2.0](https://img.shields.io/badge/code-v0.2.0-blue?logo=github)](https://github.com/KIT-MRT/mosaic/tree/v0.2.0) [![arXiv v3](https://img.shields.io/badge/arXiv-v3-b31b1b?logo=arxiv)](https://arxiv.org/abs/2604.13853v3)
+
+[![Code v0.1.0](https://img.shields.io/badge/code-v0.1.0-blue?logo=github)](https://github.com/KIT-MRT/mosaic/tree/v0.1.0) [![arXiv v1](https://img.shields.io/badge/arXiv-v1-b31b1b?logo=arxiv)](https://arxiv.org/abs/2604.13853v1)
 
 ---
 
@@ -42,33 +44,45 @@ Evaluated on [nuPlan](https://github.com/motional/nuplan-devkit), Mosaic achieve
 
 ## Results
 
+The results below were produced with v0.3.0 and will appear in the PhD thesis.
+They differ slightly from the published paper,
+whose numbers are reproduced by [v0.2.0](https://github.com/KIT-MRT/mosaic/tree/v0.2.0).
+
 ### nuPlan Val14 and interPlan benchmarks
 
 | Type                | Planner           | Val14 CLS-NR | Val14 CLS-R | interPlan CLS-R |
 | ------------------- | ----------------- | :----------: | :---------: | :-------------: |
-| Expert              | Log-replay        |    93.53     |    80.32    |      14.76      |
+| Expert              | Log-replay        |      94      |     80      |        -        |
 | Learning-based      | FlowDrive         |    91.21     |    85.37    |      36.96      |
-|                     | GIGAFLOW          |      -       |    93.80    |        -        |
-| Rule-based & Hybrid | PDM-Closed        |    92.84     |    92.12    |      41.23      |
+|                     | CaRL              |    93.87     |    93.12    |        -        |
+|                     | TerraZero         |      -       |    94.19    |    **70.87**    |
+| Rule-based & Hybrid | PDM-Closed        |      93      |     92      |       42        |
 |                     | FlowDrive*        |    94.81     |    92.96    |      44.05      |
-|                     | **Mosaic (ours)** |  **95.35**   |  **94.36**  |    **55.50**    |
+|                     | **Mosaic (ours)** |  **95.35**   |  **94.36**  |      55.50      |
 
-Mosaic achieves state-of-the-art closed-loop performance on nuPlan Val14 and improves substantially over both constituent planners on interPlan (+26% CLS-R over FlowDrive\*).
+Values of other planners are reproduced as published, including their differing precision.
+Mosaic achieves state-of-the-art closed-loop performance on nuPlan Val14
+and improves substantially over both component planners on interPlan (+26% CLS-R over FlowDrive\*).
 
 ### Ablation study (Val14 CLS-R)
 
-| Configuration          |   CLS-R   | Collisions | Zero-score |
-| ---------------------- | :-------: | :--------: | :--------: |
-| PDM-Closed (baseline)  |   92.16   |     25     |     35     |
-| FlowDrive\* (baseline) |   92.96   |     25     |     32     |
-| PDM-Closed only        |   92.34   |     17     |     28     |
-| FlowDrive\* only       |   93.37   |   **15**   |     23     |
-| w/o verifier           |   93.26   |     36     |     33     |
-| **Mosaic (full)**      | **94.36** |     16     |   **16**   |
+| Configuration           |   CLS-R   | Collisions | Zero-score |  EB rate  |
+| ----------------------- | :-------: | :--------: | :--------: | :-------: |
+| PDM-Closed (original)   |   92.16   |     25     |     35     |   0.16%   |
+| FlowDrive\* (original)  |   92.96   |     25     |     32     |   0.29%   |
+| Mosaic w/o verification |   93.26   |     36     |     33     |     -     |
+| PDM-Closed only         |   92.34   |     17     |     28     |   0.14%   |
+| FlowDrive\* only        |   93.37   |   **15**   |     23     |   0.31%   |
+| **Mosaic (full)**       | **94.36** |     16     |   **16**   | **0.10%** |
 
-Baselines run each planner stand-alone with their respective native verifier.
-The remaining rows run within Mosaic's arbitration layer (stricter centralized verifier, harder emergency brake).
-Verification reduces collisions ~36% over the baselines while composition adds an additional +0.99 CLS-R at the same collision floor.
+The original rows run each planner stand-alone with its internal verifier
+(speed gate at 5 m/s, 4.05 m/s² emergency brake).
+The remaining rows share Mosaic's centralized verifier
+(no speed gate, 8 m/s² emergency stop fallback).
+*Zero-score* counts scenarios with a zero overall score,
+and *EB rate* is the fraction of time steps in which an emergency brake is triggered.
+Verification cuts at-fault collisions from 36 to 16 compared with unverified composition,
+while composition adds +0.99 CLS-R over the best single planner at the same collision level.
 
 ## Architecture
 
@@ -107,7 +121,7 @@ Use `--help` to see all available options per command.
 uv run mosaic simulate -n 1     # Run a single scenario
 ```
 
-## Reproducing paper experiments
+## Reproducing experiments
 
 Run all benchmarks and ablations with a single script:
 
@@ -137,11 +151,23 @@ Individual experiments:
 | Ablation: no verifier     | `uv run mosaic simulate --ablation no_verifier`            |
 | Ablation: PDM-Closed only | `uv run mosaic simulate --ablation pdm_closed_only`        |
 | Ablation: FlowDrive* only | `uv run mosaic simulate --ablation flow_drive_only`        |
-| Baseline: PDM-Closed      | `uv run mosaic simulate --ablation pdm_closed_only -p verifier.parameters.max_ego_speed=5.0 -p emergency_stop_behavior.parameters.min_long_accel=-4.05` |
-| Baseline: FlowDrive*      | `uv run mosaic simulate --ablation flow_drive_only -p verifier.parameters.max_ego_speed=5.0 -p emergency_stop_behavior.parameters.min_long_accel=-4.05` |
+| PDM-Closed (original)     | `uv run mosaic simulate --ablation pdm_closed_only -p verifier.parameters.max_ego_speed=5.0 -p emergency_stop_behavior.parameters.min_long_accel=-4.05` |
+| FlowDrive* (original)     | `uv run mosaic simulate --ablation flow_drive_only -p verifier.parameters.max_ego_speed=5.0 -p emergency_stop_behavior.parameters.min_long_accel=-4.05` |
 
-The two baseline experiments run each planner stand-alone with its native internal verifier and emergency-brake fallback reproduced and without arbitration.
+The two original experiments run each planner stand-alone with its native internal verifier and emergency-brake fallback reproduced and without arbitration.
 They are measured using the velocity-based agent prediction suggested by the FlowDrive authors and therefore differ marginally from the upstream-published numbers.
+
+### Additional experiments
+
+Two further scripts run a sensitivity study of the cost weights
+and the additional experiments of the PhD thesis:
+
+```bash
+bash scripts/run_sensitivity_study.sh        # TTC and progress weight sensitivity grid
+bash scripts/run_additional_experiments.sh   # interPlan single-planner ablations, PDM-Closed first, ego buffer
+```
+
+Both accept `--quick` and save their analysis outputs to `results/sensitivity/` and `results/`, respectively.
 
 ## Why the forks?
 
@@ -164,7 +190,8 @@ uv run ruff format .             # Auto-format
 
 ## Citation
 
-Please consider citing our paper if our work is helpful to your research:
+Please consider citing our paper if our work is helpful to your research.
+A citation for the PhD thesis will be added once it is published.
 
 ```bibtex
 @inproceedings{lelarge2026mosaic,
