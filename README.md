@@ -44,33 +44,45 @@ On the [nuPlan](https://github.com/motional/nuplan-devkit) Val14 benchmark, Mosa
 
 ## Results
 
+The results below were produced with v0.3.0 and will appear in the PhD thesis.
+They differ slightly from the published paper,
+whose numbers are reproduced by [v0.2.0](https://github.com/KIT-MRT/mosaic/tree/v0.2.0).
+
 ### nuPlan Val14 and interPlan benchmarks
 
 | Type                | Planner           | Val14 CLS-NR | Val14 CLS-R | interPlan CLS-R |
 | ------------------- | ----------------- | :----------: | :---------: | :-------------: |
-| Expert              | Log-replay        |    93.53     |    80.32    |      14.76      |
+| Expert              | Log-replay        |      94      |     80      |        -        |
 | Learning-based      | FlowDrive         |    91.21     |    85.37    |      36.96      |
-|                     | GIGAFLOW          |      -       |    93.80    |        -        |
-| Rule-based & Hybrid | PDM-Closed        |    92.84     |    92.12    |      41.23      |
+|                     | CaRL              |    93.87     |    93.12    |        -        |
+|                     | TerraZero         |      -       |    94.19    |    **70.87**    |
+| Rule-based & Hybrid | PDM-Closed        |      93      |     92      |       42        |
 |                     | FlowDrive*        |    94.81     |    92.96    |      44.05      |
-|                     | **Mosaic (ours)** |  **95.35**   |  **94.36**  |    **55.50**    |
+|                     | **Mosaic (ours)** |  **95.35**   |  **94.36**  |      55.50      |
 
-Mosaic achieves state-of-the-art closed-loop performance on nuPlan Val14 and improves substantially over both constituent planners on interPlan (+26% CLS-R over FlowDrive\*).
+Values of other planners are reproduced as published, including their differing precision.
+Mosaic achieves state-of-the-art closed-loop performance on nuPlan Val14
+and improves substantially over both component planners on interPlan (+26% CLS-R over FlowDrive\*).
 
 ### Ablation study (Val14 CLS-R)
 
-| Configuration          |   CLS-R   | Collisions | Zero-score |
-| ---------------------- | :-------: | :--------: | :--------: |
-| PDM-Closed (baseline)  |   92.16   |     25     |     35     |
-| FlowDrive\* (baseline) |   92.96   |     25     |     32     |
-| PDM-Closed only        |   92.34   |     17     |     28     |
-| FlowDrive\* only       |   93.37   |   **15**   |     23     |
-| w/o verifier           |   93.26   |     36     |     33     |
-| **Mosaic (full)**      | **94.36** |     16     |   **16**   |
+| Configuration           |   CLS-R   | Collisions | Zero-score |  EB rate  |
+| ----------------------- | :-------: | :--------: | :--------: | :-------: |
+| PDM-Closed (original)   |   92.16   |     25     |     35     |   0.16%   |
+| FlowDrive\* (original)  |   92.96   |     25     |     32     |   0.29%   |
+| Mosaic w/o verification |   93.26   |     36     |     33     |     -     |
+| PDM-Closed only         |   92.34   |     17     |     28     |   0.14%   |
+| FlowDrive\* only        |   93.37   |   **15**   |     23     |   0.31%   |
+| **Mosaic (full)**       | **94.36** |     16     |   **16**   | **0.10%** |
 
-Baselines run each planner stand-alone with their respective native verifier.
-The remaining rows run within Mosaic's arbitration layer (stricter centralized verifier, harder emergency brake).
-Verification reduces collisions ~36% over the baselines while composition adds an additional +0.99 CLS-R at the same collision floor.
+The original rows run each planner stand-alone with its internal verifier
+(speed gate at 5 m/s, 4.05 m/s² emergency brake).
+The remaining rows share Mosaic's centralized verifier
+(no speed gate, 8 m/s² emergency stop fallback).
+*Zero-score* counts scenarios with a zero overall score,
+and *EB rate* is the fraction of time steps in which an emergency brake is triggered.
+Verification cuts at-fault collisions from 36 to 16 compared with unverified composition,
+while composition adds +0.99 CLS-R over the best single planner at the same collision level.
 
 ## Architecture
 
